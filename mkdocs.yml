@@ -1,9 +1,9 @@
 site_name: scalarfs
 site_description: DuckDB Scalar Filesystem Extension - Treat variables and literals as files
-site_url: https://scalarfs.readthedocs.io/
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://duckdb-scalarfs.readthedocs.io/en/latest/"]
 
 repo_name: duckdb_scalarfs
-repo_url: https://github.com/your-repo/duckdb_scalarfs
+repo_url: https://github.com/teaguesterling/duckdb_scalarfs
 
 theme:
   name: material
@@ -30,6 +30,24 @@ theme:
 
 plugins:
   - search
+  - llmstxt:
+      full_output: llms-full.txt
+      sections:
+        Docs:
+          - "index.md"
+          - "UPDATING.md"
+          - "functions/*.md"
+          - "getting-started/*.md"
+          - "protocols/*.md"
+          - "recipes/*.md"
+          - "reference/*.md"
+          - "use-cases/*.md"
+
+# Working notes under docs/ that are not part of the site.
+exclude_docs: |
+  issues/
+  scalarfs-implementation-plan.md
+  scalarfs-spec.md
 
 markdown_extensions:
   - admonition
@@ -63,6 +81,12 @@ nav:
     - Decoding: functions/decoding.md
   - Use Cases:
     - Examples: use-cases/examples.md
+    - Recipes:
+      - recipes/index.md
+      - "Use a file path that is stored in a variable": recipes/use-a-file-path-from-a-variable.md
+      - "Test a query on inline data, with no files": recipes/test-a-query-with-inline-data.md
+      - "Read strings from a table column with a file reader": recipes/parse-strings-from-a-column-with-a-file-reader.md
+      - "Pass a query result as a file without writing to disk": recipes/pass-a-result-between-steps-without-a-temp-file.md
   - Reference:
     - API Reference: reference/api.md
     - Limitations: reference/limitations.md
