@@ -3,7 +3,7 @@ site_description: DuckDB Scalar Filesystem Extension - Treat variables and liter
 site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://duckdb-scalarfs.readthedocs.io/en/latest/"]
 
 repo_name: duckdb_scalarfs
-repo_url: https://github.com/your-repo/duckdb_scalarfs
+repo_url: https://github.com/teaguesterling/duckdb_scalarfs
 
 theme:
   name: material
@@ -34,8 +34,20 @@ plugins:
       full_output: llms-full.txt
       sections:
         Docs:
-          - "*.md"
-          - "**/*.md"
+          - "index.md"
+          - "UPDATING.md"
+          - "functions/*.md"
+          - "getting-started/*.md"
+          - "protocols/*.md"
+          - "recipes/*.md"
+          - "reference/*.md"
+          - "use-cases/*.md"
+
+# Working notes under docs/ that are not part of the site.
+exclude_docs: |
+  issues/
+  scalarfs-implementation-plan.md
+  scalarfs-spec.md
 
 markdown_extensions:
   - admonition
